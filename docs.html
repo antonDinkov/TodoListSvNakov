@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO List API Documentation</title>
+  <style>
+    :root {
+      --bg: #eef2f5;
+      --card: #ffffff;
+      --border: #d7dde5;
+      --text: #0f172a;
+      --muted: #607085;
+      --get: #2d63d8;
+      --post: #2f7a4d;
+      --patch: #9a5b10;
+      --delete: #8a2d2d;
+      --code: #f5f7fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #f8fbff 0%, #edf2f7 40%, #e7edf4 100%);
+      padding: 16px;
+    }
+
+    .wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 42px;
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 27px;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 8px 0;
+      color: var(--muted);
+      font-size: 21px;
+      line-height: 1.45;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--code);
+      border: 1px solid #e2e8f0;
+      font-family: Consolas, Menlo, Monaco, monospace;
+      font-size: 19px;
+      color: #334155;
+    }
+
+    .endpoint {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fbfdff;
+    }
+
+    .method {
+      display: inline-block;
+      min-width: 74px;
+      text-align: center;
+      color: #fff;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      margin-right: 10px;
+    }
+
+    .get { background: var(--get); }
+    .post { background: var(--post); }
+    .patch { background: var(--patch); }
+    .delete { background: var(--delete); }
+
+    .path {
+      font-family: Consolas, Menlo, Monaco, monospace;
+      font-size: 18px;
+      color: #1e293b;
+      vertical-align: middle;
+    }
+
+    pre {
+      margin: 8px 0 0;
+      background: var(--code);
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      overflow: auto;
+      color: #334155;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 720px) {
+      h1 { font-size: 34px; }
+      h2 { font-size: 23px; }
+      p { font-size: 18px; }
+      .tag, .path { font-size: 16px; }
+      .method { font-size: 15px; min-width: 68px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <section class="card">
+      <h1>TODO List API Documentation</h1>
+      <p>Base URL: <span class="tag">http://localhost:__PORT__</span></p>
+      <p>Data model: <span class="tag">id</span>, <span class="tag">title</span>, <span class="tag">isCompleted</span>, <span class="tag">createdAt</span></p>
+      <p>Storage: <span class="tag">todos.json</span> file on disk (no database).</p>
+    </section>
+
+    <section class="card">
+      <h2>Endpoints</h2>
+
+      <div class="endpoint">
+        <span class="method get">GET</span>
+        <span class="path">/todos</span>
+        <p>List all TODO items.</p>
+      </div>
+
+      <div class="endpoint">
+        <span class="method get">GET</span>
+        <span class="path">/todos/:id</span>
+        <p>Get one TODO item by ID.</p>
+      </div>
+
+      <div class="endpoint">
+        <span class="method post">POST</span>
+        <span class="path">/todos</span>
+        <p>Create a new TODO item.</p>
+        <p>Body example:</p>
+        <pre>{
+  "title": "Buy groceries",
+  "isCompleted": false
+}</pre>
+      </div>
+
+      <div class="endpoint">
+        <span class="method patch">PATCH</span>
+        <span class="path">/todos/:id</span>
+        <p>Update title and/or completion state.</p>
+        <p>Body example:</p>
+        <pre>{
+  "title": "Buy groceries and milk",
+  "isCompleted": true
+}</pre>
+      </div>
+
+      <div class="endpoint" style="margin-bottom: 0;">
+        <span class="method delete">DELETE</span>
+        <span class="path">/todos/:id</span>
+        <p>Delete one TODO item by ID.</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
